@@ -1,0 +1,15 @@
+﻿using System;
+using System.ComponentModel.DataAnnotations;
+
+namespace School.Fields
+{
+	public class schoolguardian
+	{
+		[Key]
+		public int school_id { get; set; }
+		
+		public int guardian_id { get; set; }
+	
+	}
+}
+
