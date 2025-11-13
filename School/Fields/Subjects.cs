@@ -10,6 +10,7 @@ namespace School.Fields
         public string name { get; set; }
         public int subject_code { get; set; }
         public int credit_hours { get; set; }
+        
         //public int teacher_id { get; set; }
        // public int school_id { get; set; }
     }

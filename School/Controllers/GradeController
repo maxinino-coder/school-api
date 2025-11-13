@@ -1,0 +1,119 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using School.ErrorHandelers;
+using School.Fields;
+using School.Models;
+using School.DTO;
+using Microsoft.EntityFrameworkCore;
+// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+
+namespace School.Controllers
+{
+    [Route("api/[controller]")]
+    public class GradeController : Controller
+    {
+        private readonly SchoolContext _context;
+        public readonly IformatInput _iformat;
+        public GradeController(SchoolContext context, IformatInput iformat)
+        {
+            _context = context;
+            _iformat = iformat;
+        }
+        // GET: api/values
+        [HttpGet]
+        public async Task<ActionResult<List<grade>>> GetById()
+        {
+            return await _context.grade.ToListAsync();
+        }
+
+        // GET api/values/5
+        [HttpGet("ById")]
+        public async Task<ActionResult<List<grade>>> GetById(GetGradeEntitiesById getGradeEntitiesById)
+        {
+            if (string.IsNullOrEmpty(getGradeEntitiesById.GradeId.ToString()))
+            {
+                return BadRequest("Your request is empty");
+            }
+            if(_iformat.InvalidFormat1(getGradeEntitiesById.GradeId)==true)
+            {
+                return BadRequest("Your input is in the worng format");
+            }
+            var search = await _context.grade.FindAsync(getGradeEntitiesById.GradeId);
+            if(search == null)
+            {
+                return BadRequest("Your request does not exist in the database");
+            }
+            return Ok(search);
+        }
+
+        // POST api/values
+        [HttpPost("Grade")]
+        public async Task<ActionResult> PostGrade(PostGradeEntities postGradeEntities)
+        {
+            if (string.IsNullOrEmpty(postGradeEntities.GradeName)
+                || string.IsNullOrEmpty(postGradeEntities.SchoolId.ToString()))
+            {
+                return BadRequest("You didn't fill all the fileds");
+            }
+            if (_iformat.InvalidFormat(postGradeEntities.GradeName)==true)
+            {
+                return BadRequest("Your input for Grade Name is in the worng format");
+            }
+            if (_iformat.InvalidFormat1(postGradeEntities.SchoolId) == false)
+            {
+                return BadRequest("Your input for School Id is in the worng format");
+
+            }
+            var CheckIfSchoolId_Exist = await _context.schools.AnyAsync(g => g.id == postGradeEntities.SchoolId);
+            if (!CheckIfSchoolId_Exist)
+            {
+                return BadRequest("Your School Id does not exist in the database ");
+            }
+            var indexing = await _context.grade.OrderByDescending(s => s.id).FirstOrDefaultAsync();
+            int newId = indexing != null ? indexing.id + 1 : 1;
+            var newGrade = new grade
+            {
+                grade_id = newId,
+                grade_name = postGradeEntities.GradeName.ToUpper(),
+                school_id = postGradeEntities.SchoolId
+            };
+            await _context.grade.AddAsync(newGrade);
+            await _context.SaveChangesAsync();
+            return Ok("Grade is created successfully");
+
+        }
+
+        // PUT api/values/5
+        [ApiExplorerSettings(IgnoreApi =true)]
+        [HttpPut("{id}")]
+        public void Put(int id, [FromBody]string value)
+        {
+        }
+
+        // DELETE api/values/5
+        [HttpDelete("ById")]
+        public async Task<ActionResult> DeleteById(DeleteGradeEntities deleteGradeEntities)
+        {
+            if (string.IsNullOrEmpty(deleteGradeEntities.GradeId.ToString()))
+            {
+                return BadRequest("Your request is empty");
+            }
+            if (_iformat.InvalidFormat1(deleteGradeEntities.GradeId) == false)
+            {
+                return BadRequest("Your input for Grade Id is in the worng format");
+            }
+            var search = await _context.grade.FindAsync(deleteGradeEntities.GradeId);
+            if (search == null)
+            {
+                return BadRequest("Your request does not exist");
+            }
+             _context.grade.Remove(search);
+            await _context.SaveChangesAsync();
+            return Ok("Grade is Deleted Successfully");
+        }
+    }
+}
+

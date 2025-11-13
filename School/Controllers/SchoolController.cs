@@ -148,6 +148,9 @@ namespace School.Controllers
        
             await _context.schools.AddAsync(newSchool);
             await  _context.SaveChangesAsync();
+           
+
+            
             return Ok("School created successfully");
         }
 

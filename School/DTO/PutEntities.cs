@@ -24,7 +24,8 @@ namespace School.DTO
         public DateTime Dayof_enrollment { get; set; }
         public DateTime endof_enrolment { get; set; }
         public int Gender { get; set; }
-        public List<int> Class_Id    { get; set; }
+        public int Class_Id    { get; set; }
+        
 
     }
     public class PutEntitiesClass
@@ -34,7 +35,7 @@ namespace School.DTO
         public string Class_address { get; set; }
         public string Acadamic_year { get; set; }
         public int School_id { get; set; }
-        public  List<int> Subject_id { get; set; }
+        //public  List<int> Subject_id { get; set; }
     }
     public class PutEntitiesGuardian
     {
@@ -57,6 +58,7 @@ namespace School.DTO
         public int Credit_hours { get; set; }
         public List<int> Teacher_Id { get; set; }
         public int School_id { get; set; }
+        public int ClassId { get; set; }
     }
 
     public class PutEntitesStaff
@@ -73,6 +75,20 @@ namespace School.DTO
         public DateTime Endofservice { get; set; }
         public int School_id { get; set; }
         public string Email_address { get; set; }
+    }
+    public class PutEntitiesFess
+    {
+        public int FeesId { get; set; }
+        public int SchoolId { get; set; }
+        public int Amount { get; set; }
+    }
+    public class PutEntitiesStudentPayment
+    {
+        public int StudentPaymentId { get; set; }
+        //public int Balance { get; set; }
+        public int Amount_paid { get; set; }
+        public int StudentId { get; set;}
+       // public int ClassId { get; set; }
     }
 
     //public class PutEntitiesGender
@@ -96,6 +112,8 @@ namespace School.DTO
     //    public int Id { get; set; }
     //    public string FieldOf_Work_name { get; set; }
     //}
+
+
 
 }
 

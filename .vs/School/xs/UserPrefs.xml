@@ -1,9 +1,12 @@
 ﻿<Properties StartupConfiguration="{7C3B8057-9C29-4019-B325-56F146CCD2BA}|https">
-  <MonoDevelop.Ide.Workspace ActiveConfiguration="Debug" />
+  <MonoDevelop.Ide.DebuggingService.Breakpoints>
+    <BreakpointStore />
+  </MonoDevelop.Ide.DebuggingService.Breakpoints>
   <MultiItemStartupConfigurations />
-  <MonoDevelop.Ide.Workbench ActiveDocument="School/Fields/Schools.cs">
+  <MonoDevelop.Ide.Workspace ActiveConfiguration="Debug" />
+  <MonoDevelop.Ide.Workbench ActiveDocument="School/Program.cs">
     <Files>
-      <File FileName="School/Program.cs" />
+      <File FileName="School/Program.cs" Line="33" Column="1" />
       <File FileName="School/DTO/GetEntities.cs" />
       <File FileName="School/DTO/PostEntities.cs" />
       <File FileName="School/DTO/PutEntities.cs" />
@@ -15,9 +18,9 @@
       <File FileName="School/Fields/Gender.cs" />
       <File FileName="School/Fields/Gurdian.cs" />
       <File FileName="School/Fields/SubjectClass.cs" />
-      <File FileName="School/Fields/Schools.cs" Line="15" Column="41" />
+      <File FileName="School/Fields/Schools.cs" />
       <File FileName="School/Fields/Staff.cs" />
-      <File FileName="School/Fields/Classes.cs" Line="5" Column="15" />
+      <File FileName="School/Fields/Classes.cs" />
       <File FileName="School/Fields/Students.cs" />
       <File FileName="School/ErrorHandelers/EmptyField.cs" />
       <File FileName="School/ErrorHandelers/FormatInput.cs" />
@@ -26,7 +29,7 @@
       <File FileName="School/Controllers/StaffController.cs" />
       <File FileName="School/Controllers/StudentController.cs" />
       <File FileName="School/Controllers/SubjectController.cs" />
-      <File FileName="School/Controllers/ClassController.cs" Line="246" Column="35" />
+      <File FileName="School/Controllers/ClassController.cs" />
       <File FileName="School/Controllers/GurdianController.cs" />
       <File FileName="School/Fields/Subjects.cs" />
       <File FileName="School/Properties/launchSettings.json" />
@@ -40,9 +43,17 @@
       <File FileName="School/Controllers/Field_of_workController.cs" />
       <File FileName="School/Controllers/PositionController.cs" />
       <File FileName="School/Controllers/QualificationController.cs" />
-      <File FileName="School/Controllers/SchoolTypeController.cs" Line="76" Column="16" />
-      <File FileName="School/DTO/Testing.cs" />
+      <File FileName="School/Controllers/SchoolTypeController.cs" />
       <File FileName="School/Fields/SchoolType.cs" />
+      <File FileName="School/Fields/Fees.cs" Line="18" Column="1" />
+      <File FileName="School/Fields/StudentPayment.cs" />
+      <File FileName="School/Controllers/FeesController.cs" />
+      <File FileName="School/Controllers/StudentPaymentController.cs" />
+      <File FileName="School/Enum/Status_Enum.cs" />
+      <File FileName="School/Fields/Grade.cs" />
+      <File FileName="School/Controllers/GradeController.cs" />
+      <File FileName="School/Fields/status.cs" />
+      <File FileName="School/Controllers/StatusController.cs" />
     </Files>
     <Pads>
       <Pad Id="ProjectPad">
@@ -51,22 +62,17 @@
             <Node name="School" expanded="True">
               <Node name="Controllers" expanded="True" />
               <Node name="DTO" expanded="True" />
+              <Node name="Enum" expanded="True" />
               <Node name="ErrorHandelers" expanded="True" />
-              <Node name="Fields" expanded="True">
-                <Node name="Schools.cs" selected="True" />
-              </Node>
+              <Node name="Fields" expanded="True" />
               <Node name="Models" expanded="True" />
-              <Node name="Properties" expanded="True" />
-              <Node name="appsettings.json" expanded="True" />
+              <Node name="Program.cs" selected="True" />
             </Node>
           </Node>
         </State>
       </Pad>
     </Pads>
   </MonoDevelop.Ide.Workbench>
-  <MonoDevelop.Ide.DebuggingService.Breakpoints>
-    <BreakpointStore />
-  </MonoDevelop.Ide.DebuggingService.Breakpoints>
   <MonoDevelop.Ide.DebuggingService.PinnedWatches />
-  <MonoDevelop.Ide.ItemProperties.School PreferredExecutionTarget="/Applications/Safari.app" />
+  <MonoDevelop.Ide.ItemProperties.School PreferredExecutionTarget="/Applications/MKPlayer.app" />
 </Properties>

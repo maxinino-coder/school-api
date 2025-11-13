@@ -80,7 +80,7 @@ namespace School.Controllers
             {
                  type_name = postEntitiesType.Type_Name,
                 id = newId,
-                 //school_id = postEntitiesType.School_Id
+                school_id = postEntitiesType.School_Id
             };
             await _context.school_type.AddAsync(newSchoolType);
             await _context.SaveChangesAsync();
@@ -95,24 +95,24 @@ namespace School.Controllers
 
         // DELETE api/values/5
         [HttpDelete]
-        public async Task<ActionResult> Delete(Testing testing)
+        public async Task<ActionResult> Delete(DeleteEntitiesType deleteEntitiesType)
         {
 
-            if (string.IsNullOrEmpty(testing.Test_Id.ToString())
-                || string.IsNullOrEmpty(testing.Test_SchoolId.ToString()))
+            if (string.IsNullOrEmpty(deleteEntitiesType.School_Id.ToString())
+                || string.IsNullOrEmpty(deleteEntitiesType.Test_id.ToString()))
             {
                 return BadRequest("You didn't fill all the fields");
             }
-            if (_iformat.InvalidFormat1(testing.Test_Id) == false)
+            if (_iformat.InvalidFormat1(deleteEntitiesType.Test_id) == false)
             {
                 return BadRequest("Your input for Id is in the worng format");
             }
-            if (_iformat.InvalidFormat1(testing.Test_SchoolId) == false)
+            if (_iformat.InvalidFormat1(deleteEntitiesType.School_Id) == false)
             {
                 return BadRequest("Your input for School Id is in the worng format");
             }
             var search = await _context.school_type.FirstOrDefaultAsync(t =>
-            t.id == testing.Test_Id 
+            t.id == deleteEntitiesType.Test_id 
             );
             if (search == null)
             {

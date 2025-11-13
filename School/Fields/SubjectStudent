@@ -6,13 +6,13 @@ namespace School.Fields
 {
 	public class subjectstudent
 	{
-		[ForeignKey("subjects")]
+		[Key]
 		public int? subject_id { get; set; }
-		public subjects subjects { get; set; }
+		
 
-		[ForeignKey("students")]
+
 		public int student_id { get; set; }
-		public students students { get; set; }
+		
 	}
 }
 

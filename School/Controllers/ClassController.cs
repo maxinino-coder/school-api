@@ -124,7 +124,7 @@ namespace School.Controllers
                     {
                         return BadRequest("Your input is not in the valid format ");
                     }
-                   
+
                     if (search.name == null)
                     {
                         return BadRequest("You didn't Enter Class Name");
@@ -133,7 +133,7 @@ namespace School.Controllers
                     {
                         return BadRequest("Your input is not in the valid format ");
                     }
-                   
+
                     if (search.school_id <= 0)
                     {
                         return BadRequest("You didn't Enter a valid School_id");
@@ -142,57 +142,13 @@ namespace School.Controllers
                     {
                         return BadRequest("Your input is not in the valid format ");
                     }
-                    //var CheckIfSchoolId_Exist = await _context.classes.FirstOrDefaultAsync(s => s.id == putEntitiesClass.School_id);
-                    //if (CheckIfSchoolId_Exist == null)
-                    //{
-                    //    return BadRequest("School Id does not exist");
-                    //}
                     search.acadamic_year = string.IsNullOrEmpty(putEntitiesClass.Acadamic_year) ? search.acadamic_year : putEntitiesClass.Acadamic_year;
-                    search.class_address =string.IsNullOrEmpty(putEntitiesClass.Class_address) ? search.class_address  : putEntitiesClass.Class_address ;
+                    search.class_address = string.IsNullOrEmpty(putEntitiesClass.Class_address) ? search.class_address : putEntitiesClass.Class_address;
                     search.name = string.IsNullOrEmpty(putEntitiesClass.Name) ? search.name : putEntitiesClass.Name.ToUpper();
-                    search.school_id = string.IsNullOrEmpty(putEntitiesClass.School_id.ToString()) ? search.school_id: putEntitiesClass.School_id ;
-                    var SubjectClass = await _context.subjectclass.FirstOrDefaultAsync(s => s.class_id == putEntitiesClass.Id);
-                    if (putEntitiesClass.Subject_id !=null  && putEntitiesClass.Subject_id.Any())
-                    {
-                        
-                    
-                    //else
-                    //{
-                        if (SubjectClass != null)
-                        {
-                            foreach (int Subject_id in putEntitiesClass.Subject_id)
-                            {
-                                //if (string.IsNullOrEmpty(Subject_id.ToString()))
-                                //{
+                    search.school_id = string.IsNullOrEmpty(putEntitiesClass.School_id.ToString()) ? search.school_id : putEntitiesClass.School_id;
 
-                                //}
-                                //else
-                                //{
-                                    if (_iformat.InvalidFormat1(Subject_id) == false)
-                                    {
-                                        return BadRequest("Your input is not in the valid format ");
-                                    }
-                                    var CheckIfSubjectId_Exist = await _context.subjects.FirstOrDefaultAsync(s => s.id == Subject_id);
-                                    if (CheckIfSubjectId_Exist == null)
-                                    {
-                                        return BadRequest("Subject Id does not exist");
-                                    }
-                                    SubjectClass.class_id = search.id;
-                                    SubjectClass.subject_id = Subject_id;
-                                    await _context.SaveChangesAsync();
-                               // }
-
-                                await _context.SaveChangesAsync();
-                            }
-                            await _context.SaveChangesAsync();
-                        }
-
-                            }
-
-                    _context.Entry(search).State = EntityState.Modified;
-                    await _context.SaveChangesAsync();
-                    return Ok("Update was Successful");
                 }
+                return Ok("Update was Successful");
             }
             catch (EmptyField)
             {
@@ -206,7 +162,6 @@ namespace School.Controllers
         {
             if (string.IsNullOrWhiteSpace(postEntitiesClass.Acadamic_year)
                 || string.IsNullOrWhiteSpace(postEntitiesClass.Class_address)
-                //&& postEntitiesClass.Class_id <= 0
                 || string.IsNullOrWhiteSpace(postEntitiesClass.Name)
                 || postEntitiesClass.School_id <= 0
                 )
@@ -221,10 +176,6 @@ namespace School.Controllers
             {
                 return BadRequest("Your input for Class Address is in the Worng Format");
             }
-            //if (_iformat.InvalidFormat1(postEntitiesClass.Class_id)==false)
-            //{
-            //    return BadRequest("Your format for Class Id is in the Worng Format");
-            //}
             if (_iformat.InvalidFormat(postEntitiesClass.Name)==true)
             {
                 return BadRequest("Your input for Name is in the Worng Format");
@@ -253,52 +204,9 @@ namespace School.Controllers
             };
         
             await _context.classes.AddAsync(NewClass);
-            if (string.IsNullOrEmpty(postEntitiesClass.Subject_id.ToString()))
-            {
-                
-                var NewSubjectClass = new subjectclass
-                {
-                    class_id = NewClass.id,
-                    subject_id = null
-                };
-            }
-
-            else
-            {
-                foreach (int Subject_id in postEntitiesClass.Subject_id)
-                {
-
-                    if (_iformat.InvalidFormat1(Subject_id) == false)
-                    {
-                        return BadRequest("Your format for Subject Id is in the Worng Format ");
-                    }
-
-                    var CheckIfSubjectId_Exist = await _context.subjects.FirstOrDefaultAsync(s => s.id == Subject_id);
-                    if (CheckIfSchoolId_Exist == null)
-                    {
-                        return BadRequest("Subject Id does not exist");
-                    }
-                    var NewSubjectClass = new subjectclass
-                    {
-                        class_id = NewClass.id,
-                        subject_id = Subject_id
-                    };
-                    await _context.subjectclass.AddAsync(NewSubjectClass);
-
-
-                    await _context.SaveChangesAsync();
-
-                }
-            }
-             
             await _context.SaveChangesAsync();
-            
             return Ok("Class is created Succefully");
         }
-            
-            
-           
-        
 
         // DELETE api/values/5
         [HttpDelete("DeleteById")]
@@ -320,56 +228,13 @@ namespace School.Controllers
                 return BadRequest("Your Id does not exist exist");
             }
            _context.classes.Remove(delete_class);
-           // await _context.SaveChangesAsync();
-
             var delete_Subjectclass = await _context.subjectclass.FindAsync(deleteEntitesClassById.Class_id);
             if (delete_Subjectclass != null)
             {
                 _context.subjectclass.Remove(delete_Subjectclass);
             }
-           
-            // var find =await _context.subjectclass.FindAsync(deleteEntitesClassById.Class_id);
-            //_context.subjectclass.Remove(find)
-
-            // var find_subject_Column = _context.subjectclass.Select(c => c.subject_id);
             await _context.SaveChangesAsync();
             return Ok("Class is deleted successfully");
-
-
-
         }
-
-        //[HttpDelete ("DeleteBySearch")]
-        //public async Task<ActionResult> DeleteBySearch(DeleteEntitesClassBySearch deleteEntitesClassBySearch)
-        //{
-        //    if (string.IsNullOrWhiteSpace(deleteEntitesClassBySearch.Class_name))
-        //    {
-        //        return BadRequest("Your didn't enter anything");
-        //    }
-        //    if(_iformat.InvalidFormat(deleteEntitesClassBySearch.Class_name) == true)
-        //    {
-        //        return BadRequest("You did not enter a string");
-        //    }
-        //    var find =await _context.classes.Where(s => s.name.Contains(deleteEntitesClassBySearch.Class_name)).ToListAsync();
-        //    if (!find.Any())
-        //    {
-        //        return BadRequest("YOur querry doesn't exist");
-        //    }
-        //    //finding ID in classes
-        //   // var find_id = _context.classes.Select(c => c.id).ToList();
-        //    //var find_schoolid = _context.classes.Select(s => s.school_id).ToList();
-
-        //    //finding ID in subjectclass
-        //    //var delete_id =  _context.subjectclass.Find(find_id);
-        //   // var delete_schoolid = _context.subjectclass.Find(find_id);
-
-        //    _context.classes.RemoveRange(find);            
-        //    // _context.subjectclass.Remove(delete_id);
-        //     //_context.subjectclass.Remove(delete_schoolid);
-        //    await _context.SaveChangesAsync();
-        //    return Ok("Deleted Successfully");
-        //}
-            
-
     }
 }

@@ -23,6 +23,7 @@
     <None Remove="Models\" />
     <None Remove="Fields\" />
     <None Remove="ErrorHandelers\" />
+    <None Remove="Enum\" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Controllers\" />
@@ -30,5 +31,6 @@
     <Folder Include="Models\" />
     <Folder Include="Fields\" />
     <Folder Include="ErrorHandelers\" />
+    <Folder Include="Enum\" />
   </ItemGroup>
 </Project>

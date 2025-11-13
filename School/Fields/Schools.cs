@@ -5,7 +5,9 @@ namespace School.Fields
 {
 	public class schools
 	{
-		[Key]
+        
+
+        [Key]
 		public int id { get; set; }
         public string name { get; set; }
         public string address { get; set; }

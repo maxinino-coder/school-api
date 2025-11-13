@@ -25,7 +25,8 @@ namespace School.DTO
         public DateTime endof_enrolment { get; set; }
         public int Gender { get; set; }
         public int School_id { get; set; }
-        public List<int> Class_Id {get; set; }
+        public int Class_Id {get; set; }
+       // public int GradeId { get; set; }
     }
 	public class PostEntitiesClass
     {
@@ -57,6 +58,7 @@ namespace School.DTO
         public int Credit_hours { get; set; }
         public List<int> Teacher_Id { get; set; }
         public int School_Id { get; set; }
+        public int ClassId { get; set; }
     }
 	public class PostEntitesStaff
     {
@@ -105,7 +107,32 @@ namespace School.DTO
     {
        // public int Id { get; set; }
         public string Type_Name { get; set; }
-        //public int School_Id { get; set; }
+        public int School_Id { get; set; }
+    }
+    public class PostEntitiesFess
+    {
+        public int SchoolId { get; set; }
+        public int Amount { get; set; }
+        public int ClassId { get; set; }
+    }
+    //public class PostEntitiesStudentPayment
+    //{
+    //    //public int StudentPaymentId { get; set; }
+    //    //public string Balance { get; set; }
+    //    //public string Amount_paid { get; set; }
+    //    //public DateTime Time { get; set; }
+    //}
+    //public class PostGradeEntities
+    //{
+    //    //public int Id { get; set; }
+    //   // public int GradeId { get; set; }
+    //    public string GradeName { get; set; }
+    //    public int SchoolId { get; set; }
+    //}
+    public class PostStatusEntities
+    {
+        public int StatusId { get; set; }
+        public string StatusName { get; set; }
     }
 }
 

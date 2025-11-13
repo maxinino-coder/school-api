@@ -163,17 +163,12 @@ namespace School.Controllers
                         subject_id = newsubject.id,
                         teacher_id = teacher,
                     };
-                    //subjectTeachers.Add(newsubject_Teacher);
+                  
                     await _context.subject_teacher.AddAsync(newsubject_Teacher);
                 }
                
                 await _context.SaveChangesAsync();
             }
-
-           
-        
-
-
             var CheckIfSchoolId_Exist = await _context.schools.FirstOrDefaultAsync(s => s.id == postEntitiesSubject.School_Id);
             if (CheckIfSchoolId_Exist == null)
             {
@@ -187,7 +182,19 @@ namespace School.Controllers
             await _context.subjectschool.AddAsync(newsubjectschool);
             await _context.SaveChangesAsync();
 
-            
+            var CheckIfClassId_Exist = await _context.classes.AnyAsync(c => c.id == postEntitiesSubject.ClassId);
+            if (!CheckIfClassId_Exist)
+            {
+                return BadRequest("Class  Id does not exist");
+
+            }
+            var newStudentClass = new studentclass
+            {
+                class_id = postEntitiesSubject.ClassId,
+                student_id = newsubject.id
+            };
+            await _context.subjectschool.AddAsync(newsubjectschool);
+            await _context.SaveChangesAsync();
             return Ok("Subject Created Succcessfully");
         }
 
@@ -207,22 +214,8 @@ namespace School.Controllers
             var search = await _context.subjects.FindAsync(putEntitiesSubject.Id);
             if(search == null)
             {
-                return BadRequest("Your qeurry does not exist");
+                return BadRequest("Your Subject Id does not exist does not exist");
             }
-            //var search2 = await _context.subject_teachers.FindAsync(putEntitiesSubject.Id);
-            
-
-            //var search3 = await _context.subjectschools.FindAsync(putEntitiesSubject.Id);
-            
-            //if (putEntitiesSubject.Credit_hours <= 0
-            //    && string.IsNullOrEmpty(putEntitiesSubject.Name)
-            //    && putEntitiesSubject.Subject_code <= 0
-                 
-            //    //&& putEntitiesSubject.Teacher_Id <= 0
-            //    )
-            //{
-            //    return BadRequest("Your input is invalid");
-            //}
             if (_iformat.InvalidFormat1(putEntitiesSubject.Credit_hours) == false)
             {
                 return BadRequest("Your input for Cerdit Hours is in the Worng Format");
@@ -288,14 +281,12 @@ namespace School.Controllers
                 subject_School.school_id = search.id;
                 subject_School.subject_id = string.IsNullOrEmpty(putEntitiesSubject.Id.ToString()) ? subject_School.subject_id : putEntitiesSubject.Id;
             }
-
+            _context.subjectschool.Entry(subject_School).State = EntityState.Modified; 
             await _context.SaveChangesAsync();
 
+            var searchSubjectClass = await _context.subjectclass.FirstOrDefaultAsync(s => s.class_id == putEntitiesSubject.ClassId);
 
-            //if (_iformat.InvalidFormat1(putEntitiesSubject.Teacher_Id) == false)
-            //{
-            //    return BadRequest("Your input for Tacher Id is in the Worng Format");
-            //}
+            searchSubjectClass.subject_id = string.IsNullOrEmpty(putEntitiesSubject.School_id.ToString()) ? searchSubjectClass.subject_id  : putEntitiesSubject.School_id;
             _context.Entry(search).State = EntityState.Modified;
             await _context.SaveChangesAsync();
             return Ok("Updated Successfully");
