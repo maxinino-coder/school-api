@@ -9,7 +9,7 @@ namespace School.DTO.GetDTO
         public string Phone_number { get; set; }
         public string School_website { get; set; }
         public DateTime Established_date { get; set; }
-        public int Type_Id { get; set; }
+        public int? Type_Id { get; set; }
         public string SchoolTypeName { get; set; }
     }
 }

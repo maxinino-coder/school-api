@@ -198,7 +198,9 @@ namespace School.Controllers
             };
             await _context.studentclass.AddAsync(newStudentClass);
             await _context.SaveChangesAsync();
-            return Ok("Student is created successfully");
+            return Ok(new {
+                message ="Student is created successfully",
+            StudentId = newStudent.id});
         }
 
         // PUT api/values/5

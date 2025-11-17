@@ -42,6 +42,7 @@ namespace School.Controllers
         }
 
         // POST api/values
+        [ApiExplorerSettings(IgnoreApi =true)]
         [HttpPost]
         public async Task<ActionResult> Post()
         {

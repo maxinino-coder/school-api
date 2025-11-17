@@ -43,7 +43,7 @@ namespace School.Controllers
                 ClassName = s.class_name,
                 StudentName = s.student_name,
                 AmountPaid =s.amount_paid,
-                Balance = s.balance<0?  $"You are owed GH₵{Math.Abs(s.balance)}.00" : $"You are owe GH₵{Math.Abs(s.balance)}.00",
+                Balance = s.balance<0?  $"You are owed GH₵{Math.Abs(s.balance)}" : $"You are owe GH₵{Math.Abs(s.balance)}",
             }));
         }
 
@@ -79,7 +79,7 @@ namespace School.Controllers
                     ClassName = s.class_name,
                     StudentName = s.student_name,
                     AmountPaid = s.amount_paid,
-                    Balance = s.balance < 0 ? $"You are owed GH₵{Math.Abs(s.balance)}.00" : $"You owe GH₵{Math.Abs(s.balance)}.00",
+                    Balance = s.balance < 0 ? $"You are owed GH₵{Math.Abs(s.balance)}" : $"You owe GH₵{Math.Abs(s.balance)}",
                 }));
             }
         }
@@ -113,7 +113,7 @@ namespace School.Controllers
                     ClassName = s.class_name,
                     StudentName = s.student_name,
                     AmountPaid = s.amount_paid,
-                    Balance = s.balance < 0 ? $"You are owed GH₵{Math.Abs(s.balance)}.00" : $"You  owe GH₵{Math.Abs(s.balance)}.00",
+                    Balance = s.balance < 0 ? $"You are owed GH₵{Math.Abs(s.balance)}" : $"You  owe GH₵{Math.Abs(s.balance)}",
                 }));
             }
         }
@@ -151,7 +151,7 @@ namespace School.Controllers
                 ClassName = s.class_name,
                 StudentName = s.student_name,
                 AmountPaid = s.amount_paid,
-                Balance = s.balance < 0 ? $"You are owed GH₵{Math.Abs(s.balance)}.00" : $"You owe GH₵{Math.Abs(s.balance)}.00",
+                Balance = s.balance < 0 ? $"You are owed GH₵{Math.Abs(s.balance)}" : $"You owe GH₵{Math.Abs(s.balance)}",
             }));
         }
         // POST api/values

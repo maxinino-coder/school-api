@@ -229,7 +229,9 @@ namespace School.Controllers
 
                 await _context.classes.AddAsync(NewClass);
                 await _context.SaveChangesAsync();
-                return Ok("Class is created Succefully");
+                return Ok(new {
+                    message ="Class is created Succefully",
+                ClassId = NewClass.id});
 
             }
             else

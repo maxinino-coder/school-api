@@ -34,6 +34,7 @@ namespace School.Controllers
         }
 
         // GET api/values/5
+        [ApiExplorerSettings(IgnoreApi =true)]
         [HttpGet("ById")]
         public async Task<ActionResult<List<fees>>> GetById(GetEntitiesFees getEntitiesFees)
         {

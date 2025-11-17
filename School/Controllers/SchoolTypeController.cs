@@ -96,7 +96,7 @@ namespace School.Controllers
             //    return BadRequest("Your FieldOf_Work.Id input is in the worng format");
             //}
             //CheckIf School Exist
-            var CheckIdSchool_Exist = await _context.schools.FirstOrDefaultAsync(s => s.id == postEntitiesType.School_Id);
+            var CheckIdSchool_Exist = await _context.schools.FindAsync(postEntitiesType.School_Id);
             if (CheckIdSchool_Exist == null)
             {
                 return BadRequest("Your School Id input does not exist");

@@ -119,9 +119,9 @@ namespace School.Controllers
                 || string.IsNullOrWhiteSpace(postEntitiesSchool.Phone_number)
                // && postEntitiesSchool.School_id<=0
                 || string.IsNullOrWhiteSpace(postEntitiesSchool.School_name)
-                || string.IsNullOrWhiteSpace(postEntitiesSchool.School_website)
-                || string.IsNullOrWhiteSpace(postEntitiesSchool.Type_Id.ToString())
-                )
+                || string.IsNullOrWhiteSpace(postEntitiesSchool.School_website))
+                //|| string.IsNullOrWhiteSpace(postEntitiesSchool.Type_Id.ToString())
+                
             {
                 return BadRequest("Your input is invalid");
             }
@@ -150,24 +150,25 @@ namespace School.Controllers
             {
                 return BadRequest("Your input for School Website is in the Worng Format");
             }
-            if (_iformat.InvalidFormat1(postEntitiesSchool.Type_Id) == false)
-            {
-                return BadRequest("Your input for Type is in the Worng Format");
-            }
-            var CheckIfTypeExist = await _context.school_type.FirstOrDefaultAsync(s => s.id == postEntitiesSchool.Type_Id);
-            if(CheckIfTypeExist == null)
-            {
-                return BadRequest("Your School type Id does not exist");
-            }
-            var PreventDuplicate = await _context.schools.FirstOrDefaultAsync(f => f.name == postEntitiesSchool.School_name.ToUpper());
+            //if (_iformat.InvalidFormat1(postEntitiesSchool.Type_Id) == false)
+            //{
+            //    return BadRequest("Your input for Type is in the Worng Format");
+                
+            //}
+            var indexing = await _context.schools.OrderByDescending(s => s.id).FirstOrDefaultAsync();
+            int newId = (indexing != null ? indexing.id + 1 : 1);
+            //var CheckIfTypeExist = await _context.school_type.FirstOrDefaultAsync(s =>s.school_id == newId);
+            //if (CheckIfTypeExist == null)
+            //{
+            //    return BadRequest("Your School type Id does not exist");
+            //}
+            var PreventDuplicate = await _context.schools.FirstOrDefaultAsync(f => f.name == postEntitiesSchool.School_name.ToUpper() || f.phone_number== postEntitiesSchool.Phone_number || f.website==postEntitiesSchool.School_website );
             if (PreventDuplicate != null)
             {
                 return BadRequest("The  School with the same School name already exist");
             }
 
-            var indexing = await _context.schools.OrderByDescending(s => s.id).FirstOrDefaultAsync();
-
-            int newId = (indexing != null ? indexing.id + 1 : 1);
+            
 
             
             var newSchool = new schools
@@ -177,9 +178,9 @@ namespace School.Controllers
                    id = newId,
                     name = postEntitiesSchool.School_name.ToUpper(),
                      phone_number = postEntitiesSchool.Phone_number,
-                      type_id = postEntitiesSchool.Type_Id,
+                      type_id =null,
                        website = postEntitiesSchool.School_website,
-                        schooltype_name = CheckIfTypeExist.type_name
+                        schooltype_name = null
             };
 
            
@@ -189,24 +190,26 @@ namespace School.Controllers
            
 
             
-            return Ok("School created successfully");
+            return Ok(new {
+               message = "School created successfully",
+            SchoolId = newSchool.id});
         }
 
         // PUT api/values/5
-        [HttpPut("UpdateById")]
+        [HttpPut("UpdateById/ChooseSchoolType")]
         public async Task<ActionResult> PutSchool(PutEntitiesSchool putEntitiesSchool)
         {
-            //if (string.IsNullOrWhiteSpace(putEntitiesSchool.Address)
+            if (string.IsNullOrWhiteSpace(putEntitiesSchool.Address)
             //    && string.IsNullOrWhiteSpace(putEntitiesSchool.Established_date)
             //    &&string.IsNullOrWhiteSpace( putEntitiesSchool.Phone_number)
             //    && putEntitiesSchool.School_id <= 0
             //    && string.IsNullOrWhiteSpace(putEntitiesSchool.School_name)
             //    && string.IsNullOrWhiteSpace(putEntitiesSchool.School_website)
-            //    && string.IsNullOrWhiteSpace(putEntitiesSchool.Type)
-            //    )
-            //{
-            //    return BadRequest("Your input is invalid");
-            //}
+                && string.IsNullOrWhiteSpace(putEntitiesSchool.Type_Id.ToString())
+                )
+            {
+                return BadRequest("Your you have to input at least School type Id");
+            }
 
           
 
@@ -247,7 +250,7 @@ namespace School.Controllers
             }
             else
             {
-                var CheckIfTypeExist = await _context.school_type.FirstOrDefaultAsync(s => s.id == putEntitiesSchool.Type_Id);
+                var CheckIfTypeExist = await _context.school_type.FirstOrDefaultAsync(s => s.id == putEntitiesSchool.Type_Id && s.school_id==putEntitiesSchool.School_id) ;
                 if (CheckIfTypeExist == null)
                 {
                     search.address = string.IsNullOrEmpty(putEntitiesSchool.Address) ? search.address : putEntitiesSchool.Address;
@@ -257,7 +260,10 @@ namespace School.Controllers
                     search.type_id =  search.type_id ;
                     search.schooltype_name = search.schooltype_name;
                     search.website = string.IsNullOrEmpty(putEntitiesSchool.School_website) ? search.website : putEntitiesSchool.School_website;
-
+                    return BadRequest(new
+                    {
+                        message = "Your School Type Id does not exist"
+                    });
                 }
                 else
                 {
