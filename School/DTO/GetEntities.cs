@@ -122,5 +122,11 @@ namespace School.DTO
         public int StatusId { get; set; }
 
     }
+    public class GetEntitiesStudentPaymentByStudentId
+    {
+        public int StudentId { get; set; }
+        public int SchoolId { get; set; }
+    }
+
 }
 

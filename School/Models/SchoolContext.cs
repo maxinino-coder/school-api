@@ -20,7 +20,7 @@ namespace School.Models
         public DbSet<studentguardians> studentguardians { get; set; }
        // public DbSet<schoolsubjects> schoolsubjects { get; set; }
         public DbSet<subjectschool> subjectschool { get; set; }
-       // public DbSet<subjectstudent> subjectstudent { get; set; }
+        //public DbSet<subjectstudent> subjectstudent { get; set; }
         public DbSet<subject_teacher> subject_teacher { get; set; }
         public DbSet<gender> gender { get; set; }
         public DbSet<guardians> guardians { get; set; }

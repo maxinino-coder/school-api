@@ -57,6 +57,27 @@ namespace School.Controllers
                 }
           
         }
+        [HttpGet("GetClassBySchoolId")]
+        public async Task<ActionResult<List<classes>>> GetBySchoolId(GetEntitiesSchoolById getClassBySchoolId)
+        {
+            if (string.IsNullOrEmpty(getClassBySchoolId.School_id.ToString()))
+            {
+                return BadRequest("Your School Id is empty");
+            }
+            if (_iformat.InvalidFormat1(getClassBySchoolId.School_id) == false)
+            {
+                return BadRequest("Your input for Scchool Id is worng");
+            }
+            var search = await _context.classes.Where(c => c.school_id == getClassBySchoolId.School_id).ToListAsync();
+            if (search==null)
+            {
+                return BadRequest("There is no Class");
+            }
+            else
+            {
+                return Ok(search);
+            }
+        }
 
         // GET api/values/5
         [HttpGet("GetBySearch")]
@@ -110,7 +131,7 @@ namespace School.Controllers
                 {
                     if (search.acadamic_year == null)
                     {
-                        return BadRequest("You didn't Enter Acadamic year");
+                        return BadRequest("You didn't Enter Acadamic year, Format:YYYY/YYYY or YYYY-YYYY");
                     }
                     if (_iformat.InvalidFormat(search.acadamic_year) == true)
                     {
@@ -170,12 +191,12 @@ namespace School.Controllers
             }
             if (_iformat.InvalidFormat(postEntitiesClass.Acadamic_year)==true)
             {
-                return BadRequest("Your input for Acadamic is in the Worng Format");
+                return BadRequest("Your input for Acadamic is in the Worng Format, Format:YYYY-YYYY or YYYY/YYYY");
             }
             if (_iformat.InvalidFormat(postEntitiesClass.Class_address)==true)
             {
                 return BadRequest("Your input for Class Address is in the Worng Format");
-            }
+            }   
             if (_iformat.InvalidFormat(postEntitiesClass.Name)==true)
             {
                 return BadRequest("Your input for Name is in the Worng Format");
@@ -192,20 +213,32 @@ namespace School.Controllers
             var indexing = await _context.classes.OrderByDescending(s => s.id).FirstOrDefaultAsync();
 
             int newId = (indexing != null ? indexing.id + 1 : 1);
-
-
-            var NewClass = new classes
+            var PreventDuplicate = await _context.classes.FirstOrDefaultAsync(c => c.acadamic_year == postEntitiesClass.Acadamic_year
+            && c.name == postEntitiesClass.Name.ToUpper() && c.school_id == postEntitiesClass.School_id);
+            if (PreventDuplicate == null)
             {
-                acadamic_year = postEntitiesClass.Acadamic_year,
-                class_address = postEntitiesClass.Class_address,
-                 id = newId,
-                  name = postEntitiesClass.Name.ToUpper(),
-                   school_id = postEntitiesClass.School_id
-            };
-        
-            await _context.classes.AddAsync(NewClass);
-            await _context.SaveChangesAsync();
-            return Ok("Class is created Succefully");
+                var NewClass = new classes
+                {
+                    acadamic_year = postEntitiesClass.Acadamic_year,
+                    class_address = postEntitiesClass.Class_address,
+                    id = newId,
+                    name = postEntitiesClass.Name.ToUpper(),
+                    school_id = postEntitiesClass.School_id,
+                    school_name = CheckIfSchoolId_Exist.name.ToUpper(),
+                };
+
+                await _context.classes.AddAsync(NewClass);
+                await _context.SaveChangesAsync();
+                return Ok("Class is created Succefully");
+
+            }
+            else
+            {
+                return BadRequest("You have already this class created the with same class name and acadamic year");
+            }
+
+            
+
         }
 
         // DELETE api/values/5

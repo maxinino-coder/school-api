@@ -12,7 +12,7 @@ namespace School.Fields
         public int credit_hours { get; set; }
         
         //public int teacher_id { get; set; }
-       // public int school_id { get; set; }
+        public int school_id { get; set; }
     }
 }
 

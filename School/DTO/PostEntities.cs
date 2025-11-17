@@ -1,4 +1,6 @@
 ﻿using System;
+using School.Enum;
+
 namespace School.DTO
 {
 	public class PostEntitiesSchool
@@ -35,7 +37,7 @@ namespace School.DTO
         public string Class_address { get; set; }
         public string Acadamic_year { get; set; }
         public int School_id { get; set; }
-        public List<int> Subject_id { get; set; }
+        //public List<int> Subject_id { get; set; }
     }
 	public class PostEntitiesGuardian
     {
@@ -114,14 +116,21 @@ namespace School.DTO
         public int SchoolId { get; set; }
         public int Amount { get; set; }
         public int ClassId { get; set; }
+        public string AcadamicYear { get; set; }
     }
-    //public class PostEntitiesStudentPayment
-    //{
-    //    //public int StudentPaymentId { get; set; }
-    //    //public string Balance { get; set; }
-    //    //public string Amount_paid { get; set; }
-    //    //public DateTime Time { get; set; }
-    //}
+    public class PostEntitiesStudentPayment
+    {
+       // public int StudentPaymentId { get; set; }
+       // public decimal Balance { get; set; }
+        //public decimal Amount_paid { get; set; }
+        public int StudentId { get; set; }
+        //public int Time { get; set; }
+        public int ClassId { get; set; }
+        //public int StatusId { get; set; }
+        public int SchoolId { get; set; }
+        public string AcadamicYear { get; set; }
+        //public string SchoolName { get; set; }
+    }
     //public class PostGradeEntities
     //{
     //    //public int Id { get; set; }

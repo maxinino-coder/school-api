@@ -92,7 +92,7 @@ namespace School.DTO
     {
        
         public int School_Id { get; set; }
-        public int Test_id { get; set; }
+        public int SchoolType_id { get; set; }
 
     }
     public class DeleteEntitiesFees

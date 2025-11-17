@@ -108,17 +108,21 @@ namespace School.Controllers
             {
                 return BadRequest("Your input for School Id is in the Worng Format");
             }
+            var PreventDuplicate = await _context.subjects.FirstOrDefaultAsync(f => f.name == postEntitiesSubject.Name.ToUpper()
+        && f.school_id == postEntitiesSubject.School_Id);
+            if (PreventDuplicate != null)
+            {
+                return BadRequest("The Subject already exist");
+            }
             var indexing = await _context.subjects.OrderByDescending(s => s.id).FirstOrDefaultAsync();
-
             int newId = indexing != null ? indexing.id + 1 : 1;
-
-
             var newsubject = new subjects
             {
                 credit_hours = postEntitiesSubject.Credit_hours,
                 id = newId,
                 name = postEntitiesSubject.Name.ToUpper(),
                 subject_code = postEntitiesSubject.Subject_code,
+                 school_id = postEntitiesSubject.School_Id
             };
 
             await _context.subjects.AddAsync(newsubject);
@@ -197,7 +201,27 @@ namespace School.Controllers
             await _context.SaveChangesAsync();
             return Ok("Subject Created Succcessfully");
         }
-
+        [HttpGet("GetSubjectsBySchoolId")]
+        public async Task<ActionResult<List<subjects>>> GetBySchoolId(GetEntitiesSchoolById getFeesBySchoolId)
+        {
+            if (string.IsNullOrEmpty(getFeesBySchoolId.School_id.ToString()))
+            {
+                return BadRequest("Your School Id is empty");
+            }
+            if (_iformat.InvalidFormat1(getFeesBySchoolId.School_id) == false)
+            {
+                return BadRequest("Your input for Scchool Id is worng");
+            }
+            var search = await _context.subjects.Where(c => c.school_id == getFeesBySchoolId.School_id).ToListAsync();
+            if (search == null)
+            {
+                return BadRequest("There is no Class");
+            }
+            else
+            {
+                return Ok(search);
+            }
+        }
         // PUT api/values/5
         [HttpPut("ById")]
         public async Task<ActionResult> PutSubject( PutEntitiesSubject putEntitiesSubject)

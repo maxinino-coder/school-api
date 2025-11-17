@@ -78,6 +78,27 @@ namespace School.Controllers
             }
 
         }
+        [HttpGet("GetGuardianBySchoolId")]
+        public async Task<ActionResult<List<guardians>>> GetBySchoolId(GetEntitiesSchoolById getFeesBySchoolId)
+        {
+            if (string.IsNullOrEmpty(getFeesBySchoolId.School_id.ToString()))
+            {
+                return BadRequest("Your School Id is empty");
+            }
+            if (_iformat.InvalidFormat1(getFeesBySchoolId.School_id) == false)
+            {
+                return BadRequest("Your input for Scchool Id is worng");
+            }
+            var search = await _context.guardians.Where(c => c.school_id == getFeesBySchoolId.School_id).ToListAsync();
+            if (search == null)
+            {
+                return BadRequest("There is no Class");
+            }
+            else
+            {
+                return Ok(search);
+            }
+        }
         // POST api/values
         [HttpPost("CreateGurdian")]
         public async Task<ActionResult> PostGurdian(PostEntitiesGuardian postEntitiesGuardian)
@@ -135,9 +156,13 @@ namespace School.Controllers
             {
                 return BadRequest("Subject Id does not exist");
             }
-     
+            var PreventDuplicate = await _context.guardians.FirstOrDefaultAsync(f => f.guardian_contact == postEntitiesGuardian.Guardian_contant && f.school_id == postEntitiesGuardian.School_id
+            && f.email_address == postEntitiesGuardian.Email_address && f.address == postEntitiesGuardian.Address);
+            if (PreventDuplicate != null)
+            {
+                return BadRequest("The Guardian already exist");
+            }
             var indexing = await _context.guardians.OrderByDescending(s => s.guardian_id).FirstOrDefaultAsync();
-
             int newId = (indexing != null ? indexing.guardian_id + 1 : 1);
 
 

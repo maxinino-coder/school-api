@@ -1,78 +1,85 @@
 ﻿<Properties StartupConfiguration="{7C3B8057-9C29-4019-B325-56F146CCD2BA}|https">
-  <MonoDevelop.Ide.DebuggingService.Breakpoints>
-    <BreakpointStore />
-  </MonoDevelop.Ide.DebuggingService.Breakpoints>
   <MultiItemStartupConfigurations />
-  <MonoDevelop.Ide.Workspace ActiveConfiguration="Debug" />
-  <MonoDevelop.Ide.Workbench ActiveDocument="School/Program.cs">
+  <MonoDevelop.Ide.ItemProperties.School PreferredExecutionTarget="/Applications/Safari.app" />
+  <MonoDevelop.Ide.Workbench ActiveDocument="School/Controllers/StudentPaymentController.cs">
     <Files>
       <File FileName="School/Program.cs" Line="33" Column="1" />
-      <File FileName="School/DTO/GetEntities.cs" />
-      <File FileName="School/DTO/PostEntities.cs" />
-      <File FileName="School/DTO/PutEntities.cs" />
-      <File FileName="School/DTO/DeleteEntities.cs" />
-      <File FileName="School/Models/SchoolContext.cs" />
-      <File FileName="School/Fields/SubjectStudent.cs" />
-      <File FileName="School/Fields/SubjectSchool.cs" />
-      <File FileName="School/Fields/SubjectTeacher.cs" />
-      <File FileName="School/Fields/Gender.cs" />
-      <File FileName="School/Fields/Gurdian.cs" />
-      <File FileName="School/Fields/SubjectClass.cs" />
-      <File FileName="School/Fields/Schools.cs" />
-      <File FileName="School/Fields/Staff.cs" />
-      <File FileName="School/Fields/Classes.cs" />
-      <File FileName="School/Fields/Students.cs" />
+      <File FileName="School/DTO/GetEntities.cs" Line="128" Column="40" />
+      <File FileName="School/DTO/PostEntities.cs" Line="125" Column="11" />
+      <File FileName="School/DTO/PutEntities.cs" Line="100" Column="11" />
+      <File FileName="School/DTO/DeleteEntities.cs" Line="95" Column="26" />
+      <File FileName="School/Models/SchoolContext.cs" Line="33" Column="24" />
+      <File FileName="School/Fields/SubjectStudent.cs" Line="1" Column="1" />
+      <File FileName="School/Fields/SubjectSchool.cs" Line="1" Column="1" />
+      <File FileName="School/Fields/SubjectTeacher.cs" Line="17" Column="1" />
+      <File FileName="School/Fields/Gender.cs" Line="1" Column="1" />
+      <File FileName="School/Fields/Gurdian.cs" Line="1" Column="1" />
+      <File FileName="School/Fields/SubjectClass.cs" Line="1" Column="1" />
+      <File FileName="School/Fields/Schools.cs" Line="6" Column="8" />
+      <File FileName="School/Fields/Staff.cs" Line="1" Column="1" />
+      <File FileName="School/Fields/Classes.cs" Line="13" Column="29" />
+      <File FileName="School/Fields/Students.cs" Line="6" Column="15" />
       <File FileName="School/ErrorHandelers/EmptyField.cs" />
       <File FileName="School/ErrorHandelers/FormatInput.cs" />
       <File FileName="School/appsettings.json" />
-      <File FileName="School/Controllers/SchoolController.cs" />
-      <File FileName="School/Controllers/StaffController.cs" />
-      <File FileName="School/Controllers/StudentController.cs" />
-      <File FileName="School/Controllers/SubjectController.cs" />
-      <File FileName="School/Controllers/ClassController.cs" />
-      <File FileName="School/Controllers/GurdianController.cs" />
-      <File FileName="School/Fields/Subjects.cs" />
+      <File FileName="School/Controllers/SchoolController.cs" Line="162" Column="134" />
+      <File FileName="School/Controllers/StaffController.cs" Line="199" Column="63" />
+      <File FileName="School/Controllers/StudentController.cs" Line="187" Column="59" />
+      <File FileName="School/Controllers/SubjectController.cs" Line="9" Column="18" />
+      <File FileName="School/Controllers/ClassController.cs" Line="217" Column="104" />
+      <File FileName="School/Controllers/GurdianController.cs" Line="163" Column="49" />
+      <File FileName="School/Fields/Subjects.cs" Line="15" Column="8" />
       <File FileName="School/Properties/launchSettings.json" />
       <File FileName="School/Controllers/GenderController.cs" />
       <File FileName="School/appsettings.Development.json" />
-      <File FileName="School/Fields/StudentClass.cs" />
+      <File FileName="School/Fields/StudentClass.cs" Line="12" Column="2" />
       <File FileName="School/Fields/StudentGuardians.cs" />
-      <File FileName="School/Fields/FieldOfWork.cs" />
-      <File FileName="School/Fields/Position.cs" />
+      <File FileName="School/Fields/FieldOfWork.cs" Line="4" Column="15" />
+      <File FileName="School/Fields/Position.cs" Line="12" Column="1" />
       <File FileName="School/Fields/Qualification.cs" />
-      <File FileName="School/Controllers/Field_of_workController.cs" />
-      <File FileName="School/Controllers/PositionController.cs" />
-      <File FileName="School/Controllers/QualificationController.cs" />
-      <File FileName="School/Controllers/SchoolTypeController.cs" />
-      <File FileName="School/Fields/SchoolType.cs" />
-      <File FileName="School/Fields/Fees.cs" Line="18" Column="1" />
-      <File FileName="School/Fields/StudentPayment.cs" />
-      <File FileName="School/Controllers/FeesController.cs" />
-      <File FileName="School/Controllers/StudentPaymentController.cs" />
+      <File FileName="School/Controllers/Field_of_workController.cs" Line="143" Column="10" />
+      <File FileName="School/Controllers/PositionController.cs" Line="139" Column="25" />
+      <File FileName="School/Controllers/QualificationController.cs" Line="144" Column="93" />
+      <File FileName="School/Controllers/SchoolTypeController.cs" Line="118" Column="57" />
+      <File FileName="School/Fields/SchoolType.cs" Line="9" Column="40" />
+      <File FileName="School/Fields/Fees.cs" Line="16" Column="41" />
+      <File FileName="School/Fields/StudentPayment.cs" Line="13" Column="17" />
+      <File FileName="School/Controllers/FeesController.cs" Line="181" Column="14" />
+      <File FileName="School/Controllers/StudentPaymentController.cs" Line="207" Column="62" />
       <File FileName="School/Enum/Status_Enum.cs" />
-      <File FileName="School/Fields/Grade.cs" />
+      <File FileName="School/Fields/Grade.cs" Line="1" Column="1" />
       <File FileName="School/Controllers/GradeController.cs" />
-      <File FileName="School/Fields/status.cs" />
-      <File FileName="School/Controllers/StatusController.cs" />
+      <File FileName="School/Fields/status.cs" Line="1" Column="1" />
+      <File FileName="School/Controllers/StatusController.cs" Line="50" Column="53" />
+      <File FileName="School/DTO/GetDTO/GetSchoolDTO.cs" Line="13" Column="33" />
+      <File FileName="School/DTO/GetDTO/GetStudentDTO.cs" Line="12" Column="25" />
+      <File FileName="School/DTO/GetDTO/GetStudentPaymentDTO.cs" Line="8" Column="23" />
+      <File FileName="School/DTO/GetDTO/GetFeesDTO.cs" Line="1" Column="1" />
     </Files>
     <Pads>
       <Pad Id="ProjectPad">
         <State name="__root__">
-          <Node name="School" expanded="True">
-            <Node name="School" expanded="True">
-              <Node name="Controllers" expanded="True" />
-              <Node name="DTO" expanded="True" />
+          <Node name="School">
+            <Node name="School">
+              <Node name="Controllers" expanded="True">
+                <Node name="StudentPaymentController.cs" selected="True" />
+              </Node>
+              <Node name="DTO">
+                <Node name="GetDTO" expanded="True" />
+              </Node>
               <Node name="Enum" expanded="True" />
               <Node name="ErrorHandelers" expanded="True" />
               <Node name="Fields" expanded="True" />
               <Node name="Models" expanded="True" />
-              <Node name="Program.cs" selected="True" />
             </Node>
           </Node>
         </State>
       </Pad>
     </Pads>
   </MonoDevelop.Ide.Workbench>
+  <MonoDevelop.Ide.DebuggingService.Breakpoints>
+    <BreakpointStore />
+  </MonoDevelop.Ide.DebuggingService.Breakpoints>
   <MonoDevelop.Ide.DebuggingService.PinnedWatches />
-  <MonoDevelop.Ide.ItemProperties.School PreferredExecutionTarget="/Applications/MKPlayer.app" />
+  <MonoDevelop.Ide.Workspace ActiveConfiguration="Debug" />
 </Properties>

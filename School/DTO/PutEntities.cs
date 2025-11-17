@@ -81,14 +81,24 @@ namespace School.DTO
         public int FeesId { get; set; }
         public int SchoolId { get; set; }
         public int Amount { get; set; }
+    //    public string AcadamicYear { get; set; }
     }
     public class PutEntitiesStudentPayment
     {
-        public int StudentPaymentId { get; set; }
+       // public int StudentPaymentId { get; set; }
         //public int Balance { get; set; }
         public int Amount_paid { get; set; }
         public int StudentId { get; set;}
-       // public int ClassId { get; set; }
+        public int ClassId { get; set; }
+        public string AcadamicYear { get; set; }
+        public int SchoolId { get; set; }
+    }
+    public class PutRetireFee
+    {
+        public int FeesId { get; set; }
+        public int SchoolId { get; set; }
+        //public int Amount { get; set; }
+        public int StatusId { get; set; }
     }
 
     //public class PutEntitiesGender

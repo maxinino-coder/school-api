@@ -11,6 +11,7 @@ using Microsoft.EntityFrameworkCore;
 using System.Threading.Channels;
 using Microsoft.IdentityModel.Tokens;
 using System.Collections;
+using School.Enum;
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
 namespace School.Controllers
@@ -54,6 +55,27 @@ namespace School.Controllers
                 return Ok(search);
             }
         }
+        [HttpGet("GetFeesBySchoolId")]
+        public async Task<ActionResult<List<fees>>> GetBySchoolId(GetEntitiesSchoolById  getFeesBySchoolId)
+        {
+            if (string.IsNullOrEmpty(getFeesBySchoolId.School_id.ToString()))
+            {
+                return BadRequest("Your School Id is empty");
+            }
+            if (_iformat.InvalidFormat1(getFeesBySchoolId.School_id) == false)
+            {
+                return BadRequest("Your input for Scchool Id is worng");
+            }
+            var search = await _context.fees.Where(c => c.school_id == getFeesBySchoolId.School_id).ToListAsync();   
+            if (search==null)
+            {
+                return BadRequest("There is no Class");
+            }
+            else
+            {
+                return Ok(search);
+            }
+        }
 
         // POST api/values
         [HttpPost("FeesCreatedBySchool")]
@@ -77,35 +99,46 @@ namespace School.Controllers
             {
                 return BadRequest("Your input for School Id is in the Worng Format");
             }
-            var CheckIfSchoolExist = await _context.schools.AnyAsync(s => s.id == postEntitiesFess.SchoolId);
-            if (!CheckIfSchoolExist)
-            {
-                return BadRequest("Your School Id input does not exist");
-            }
+
             //Check If Grade Exist..
-            var CheckIfClassId_Exist = await _context.classes.AnyAsync(c => c.id == postEntitiesFess.ClassId && c.school_id==postEntitiesFess.SchoolId);
-            if (!CheckIfClassId_Exist)
+            var CheckIfClassIdSchoolId_Exist = await _context.classes.FirstOrDefaultAsync(c => c.id == postEntitiesFess.ClassId && c.school_id == postEntitiesFess.SchoolId);
+
+            if (CheckIfClassIdSchoolId_Exist ==null)
             {
                 return BadRequest("Your Class Id does not exist");
             }
-            var indexing = await _context.fees.OrderByDescending(f => f.fees_id).FirstOrDefaultAsync();
-            int newId = indexing == null ? 1 : indexing.fees_id + 1;
-            var newFees = new fees
+            var PreventDuplicate = await _context.fees.AnyAsync(f => f.acadamic_year == postEntitiesFess.AcadamicYear && f.class_id == postEntitiesFess.ClassId
+            && f.school_id == postEntitiesFess.SchoolId);
+            if (!PreventDuplicate)
             {
-                amount = postEntitiesFess.Amount,
-                fees_id = newId,
-                 class_id = postEntitiesFess.ClassId,
-                 //grade_id = postEntitiesFess.GradeId,
-                   school_id = postEntitiesFess.SchoolId
-            };
-            await _context.fees.AddAsync(newFees);
-            await _context.SaveChangesAsync();
-            return Ok("Fees is created successfully");
-            
+                var indexing = await _context.fees.OrderByDescending(f => f.fees_id).FirstOrDefaultAsync();
+                int newId = indexing == null ? 1 : indexing.fees_id + 1;
+                var newFees = new fees
+                {
+                    amount = postEntitiesFess.Amount,
+                    fees_id = newId,
+                    class_id = postEntitiesFess.ClassId,
+                    //grade_id = postEntitiesFess.GradeId,
+                    school_id = postEntitiesFess.SchoolId,
+                     acadamic_year = postEntitiesFess.AcadamicYear,
+                      class_name = CheckIfClassIdSchoolId_Exist.name,
+                        school_name = CheckIfClassIdSchoolId_Exist.school_name,
+                         status_id = (int)Status_Enum.Active
+                };
+                await _context.fees.AddAsync(newFees);
+                await _context.SaveChangesAsync();
+                return Ok("Fees is created successfully");
+
+            }
+            else
+            {
+                return BadRequest("You have already created a fee for the class with the same acadacamic year, if you want to update it you have to retire it first");
+            }
+
         }
 
         // PUT api/values/5
-        [HttpPut("UpdateById")]
+        [HttpPut("UpdateFeeAmountById")]
         public async Task<ActionResult> PutFees(PutEntitiesFess putEntitiesFess)
         {
             if (string.IsNullOrEmpty(putEntitiesFess.Amount.ToString())
@@ -132,6 +165,38 @@ namespace School.Controllers
              _context.Entry(search).State = EntityState.Modified;
             await _context.SaveChangesAsync();
             return Ok("Fee is Updated Successfully");
+        }
+        [HttpPut("RetireFeeOfClassForAcadamicYear")]
+        public async Task<ActionResult> PutRetireFee(PutRetireFee putRetireFee)
+        {
+            if( string.IsNullOrEmpty(putRetireFee.FeesId.ToString())
+                || string.IsNullOrEmpty(putRetireFee.SchoolId.ToString())
+                || string.IsNullOrEmpty(putRetireFee.StatusId.ToString()))
+            {
+                return BadRequest("Fill all the empty fields");
+            }
+            if (_iformat.InvalidFormat1(putRetireFee.FeesId) == false)
+            {
+                return BadRequest("Your input for Fees Id is worng");
+            }
+            if (_iformat.InvalidFormat1(putRetireFee.SchoolId) == false)
+            {
+                return BadRequest("Your input for School Id is worng");
+            }
+            if (_iformat.InvalidFormat1(putRetireFee.StatusId) == false)
+            {
+                return BadRequest("Your input for Status Id is worng");
+            }
+            var CheckIfFeeExit = await _context.fees.FirstOrDefaultAsync(f => f.fees_id==putRetireFee.FeesId && f.school_id == putRetireFee.SchoolId
+            && f.status_id == (int)Status_Enum.Active);
+            if (CheckIfFeeExit == null)
+            {
+                return BadRequest("Your Fee does not exist");
+            }
+            CheckIfFeeExit.status_id = putRetireFee.StatusId;
+            _context.Entry(CheckIfFeeExit).State = EntityState.Modified; 
+            await _context.SaveChangesAsync();
+            return Ok("Fee is Retired Successfully");
         }
 
         // DELETE api/values/5

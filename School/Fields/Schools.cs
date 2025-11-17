@@ -15,6 +15,7 @@ namespace School.Fields
         public string website { get; set; }
         public DateTime established_date { get; set; }
         public int type_id { get; set; }
+        public string schooltype_name { get; set; }
         
     }
 }

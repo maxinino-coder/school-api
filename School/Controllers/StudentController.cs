@@ -71,7 +71,27 @@ namespace School.Controllers
             }
             return Ok(search);
         }
-
+        [HttpGet("GetStudentsBySchoolId")]
+        public async Task<ActionResult<List<students>>> GetBySchoolId(GetEntitiesSchoolById getFeesBySchoolId)
+        {
+            if (string.IsNullOrEmpty(getFeesBySchoolId.School_id.ToString()))
+            {
+                return BadRequest("Your School Id is empty");
+            }
+            if (_iformat.InvalidFormat1(getFeesBySchoolId.School_id) == false)
+            {
+                return BadRequest("Your input for Scchool Id is worng");
+            }
+            var search = await _context.students.Where(c => c.school_id == getFeesBySchoolId.School_id).ToListAsync();
+            if (search == null)
+            {
+                return BadRequest("There is no Class");
+            }
+            else
+            {
+                return Ok(search);
+            }
+        }
         // POST api/values
         [HttpPost("Create_Student")]
         public async Task<ActionResult> PostStudent(PostEntitiesStudent postEntitiesStudent)
@@ -107,7 +127,7 @@ namespace School.Controllers
             }
             if (!DateTime.TryParse(postEntitiesStudent.endof_enrolment.ToString(), out DateTime format))
             {
-                return BadRequest("Your input for End Of Enrolment is in the Worng Format");
+                return BadRequest("Your input for End Of Enrolment is in the Worng Format, Format:YYYY/MM/DD or YYYY-MM-DD");
             }
             if (_iformat.InvalidFormat1(postEntitiesStudent.Class_Id) == false)
             {
@@ -119,11 +139,11 @@ namespace School.Controllers
             }
             if (!DateTime.TryParse(postEntitiesStudent.Dateofbirth.ToString(), out DateTime result1))
             {
-                return BadRequest("Invalid date of hire format!");
+                return BadRequest("Invalid date of hire format!, Format:YYYY/MM/DD or YYYY-MM-DD");
             }
             if (!DateTime.TryParse(postEntitiesStudent.Dayof_enrollment.ToString(), out DateTime result2))
             {
-                return BadRequest("Invalid date of hire format!");
+                return BadRequest("Invalid date of hire format!, Format:YYYY/MM/DD or YYYY-MM-DD");
             }
             if (_iformat.InvalidFormat1(postEntitiesStudent.Class_Id) == false)
             {
@@ -134,10 +154,17 @@ namespace School.Controllers
             {
                 return BadRequest("School Id does not exist");
             }
-            var CheckIfClassId_Exist = await _context.classes.FirstOrDefaultAsync(s => s.id == postEntitiesStudent.Class_Id);
+            var CheckIfClassId_Exist = await _context.classes.FirstOrDefaultAsync(s => s.id == postEntitiesStudent.Class_Id &&
+            s.school_id == postEntitiesStudent.School_id);
             if (CheckIfClassId_Exist == null)
             {
                 return BadRequest("Class Id does not exist");
+            }
+            var PreventDuplicate = await _context.students.FirstOrDefaultAsync(f => f.school_id == postEntitiesStudent.School_id && f.name == postEntitiesStudent.Name.ToUpper()
+        && f.date_of_birth == postEntitiesStudent.Dateofbirth && f.student_contact == postEntitiesStudent.Student_contant && f.student_address == postEntitiesStudent.Student_address);
+            if (PreventDuplicate != null)
+            {
+                return BadRequest("The Student already exist");
             }
             var indexing = await _context.students.OrderByDescending(s => s.id).FirstOrDefaultAsync();
 
@@ -156,29 +183,14 @@ namespace School.Controllers
                 student_address = postEntitiesStudent.Student_address,
                 student_contact = postEntitiesStudent.Student_contant,
                  class_id = postEntitiesStudent.Class_Id,
-                 
+                   school_name = CheckIfSchoolId_Exist.name,
+                    class_name = CheckIfClassId_Exist.name
+
             };
 
             await _context.students.AddAsync(newStudent);
             await _context.SaveChangesAsync();
-            var indexing_ = await _context.studentpayment.OrderByDescending(s => s.id).FirstOrDefaultAsync();
-            int newId_ = (indexing_ != null ? indexing_.studentpayment_id + 1 : 1);
-            var fee = await _context.fees.FirstOrDefaultAsync(a => a.class_id == postEntitiesStudent.Class_Id);
-            var amount_owed = fee.amount;
-            var newStudetPayment = new studentpayment
-            {
-                amount_paid = null,
-                balance = fee.amount,
-                studentpayment_id = newId_,
-                student_id = newStudent.id,
-                recorded_at = DateTime.Today,
-                    class_id = postEntitiesStudent.Class_Id,
-                //grade_id = newStudent.grade_id,
-                status_id = (int)Status_Enum.Active
-            };
-            await _context.studentpayment.AddAsync(newStudetPayment);
-            await _context.SaveChangesAsync();
-
+            
             var newStudentClass = new studentclass
             {
                 class_id = postEntitiesStudent.Class_Id,
@@ -213,7 +225,7 @@ namespace School.Controllers
             }
             if (!DateTime.TryParse(putEntitiesStudent.endof_enrolment.ToString(), out DateTime result))
             {
-                return BadRequest("Your input for End Of Enrollment feild is in the Worng Format");
+                return BadRequest("Your input for End Of Enrollment feild is in the Worng Format, Format:YYYY/MM/DD or YYYY-MM-DD");
             }
             if (_iformat.InvalidFormat(putEntitiesStudent.Student_contant) == true)
             {
