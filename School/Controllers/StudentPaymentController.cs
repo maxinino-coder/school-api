@@ -79,7 +79,7 @@ namespace School.Controllers
                     ClassName = s.class_name,
                     StudentName = s.student_name,
                     AmountPaid = s.amount_paid,
-                    Balance = s.balance < 0 ? $"You are owed GH₵{Math.Abs(s.balance)}.00" : $"You are owe GH₵{Math.Abs(s.balance)}.00",
+                    Balance = s.balance < 0 ? $"You are owed GH₵{Math.Abs(s.balance)}.00" : $"You owe GH₵{Math.Abs(s.balance)}.00",
                 }));
             }
         }
@@ -113,7 +113,7 @@ namespace School.Controllers
                     ClassName = s.class_name,
                     StudentName = s.student_name,
                     AmountPaid = s.amount_paid,
-                    Balance = s.balance < 0 ? $"You are owed GH₵{Math.Abs(s.balance)}.00" : $"You are owe GH₵{Math.Abs(s.balance)}.00",
+                    Balance = s.balance < 0 ? $"You are owed GH₵{Math.Abs(s.balance)}.00" : $"You  owe GH₵{Math.Abs(s.balance)}.00",
                 }));
             }
         }
@@ -151,7 +151,7 @@ namespace School.Controllers
                 ClassName = s.class_name,
                 StudentName = s.student_name,
                 AmountPaid = s.amount_paid,
-                Balance = s.balance < 0 ? $"You are owed GH₵{Math.Abs(s.balance)}.00" : $"You are owe GH₵{Math.Abs(s.balance)}.00",
+                Balance = s.balance < 0 ? $"You are owed GH₵{Math.Abs(s.balance)}.00" : $"You owe GH₵{Math.Abs(s.balance)}.00",
             }));
         }
         // POST api/values
@@ -198,7 +198,6 @@ namespace School.Controllers
             {
                 return BadRequest("The Account with Acadamic year has already be created");
             }
-            var findschool = await _context.schools.FindAsync(postEntitiesStudentPayment.StudentId);
             var indexing_ = await _context.studentpayment.OrderByDescending(s => s.id).FirstOrDefaultAsync();
             int newId_ = (indexing_ != null ? indexing_.studentpayment_id + 1 : 1);
             var fee = await _context.fees.FirstOrDefaultAsync(a => a.class_id == postEntitiesStudentPayment.ClassId);
@@ -206,7 +205,7 @@ namespace School.Controllers
             {
                 return BadRequest("Class Id does not exist");
             }
-            var amount_owed = fee.amount;
+            decimal amount_owed = fee.amount;
             var newStudetPayment = new studentpayment
             {
                 amount_paid = 0,
@@ -216,9 +215,9 @@ namespace School.Controllers
                 recorded_at = DateTime.Today,
                 class_id = postEntitiesStudentPayment.ClassId,
                 status_id = (int)Status_Enum.Active,
-                 acadamic_year = postEntitiesStudentPayment.AcadamicYear,
-                  school_id = postEntitiesStudentPayment.SchoolId,
-                   school_name = findschool.name,
+                acadamic_year = postEntitiesStudentPayment.AcadamicYear,
+                school_id = postEntitiesStudentPayment.SchoolId,
+                school_name = CheckIfStudentExistInSchool.school_name,
                     class_name = CheckIfStudentExistInSchool.class_name,
                      student_name = CheckIfStudentExistInSchool.name,
             };

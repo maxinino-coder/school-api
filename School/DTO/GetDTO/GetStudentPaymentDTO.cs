@@ -5,7 +5,7 @@ namespace School.DTO.GetDTO
 	{
         public int StudentpaymentId { get; set; }
         public string Balance { get; set; }
-        public decimal AmountPaid { get; set; }
+        public decimal? AmountPaid { get; set; }
         public DateTime Recorded_at { get; set; }
         public int StudentId { get; set; }
         public int ClassId { get; set; }
