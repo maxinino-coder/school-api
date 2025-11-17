@@ -23,6 +23,8 @@
     <None Remove="Models\" />
     <None Remove="Fields\" />
     <None Remove="ErrorHandelers\" />
+    <None Remove="Enum\" />
+    <None Remove="DTO\GetDTO\" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Controllers\" />
@@ -30,5 +32,7 @@
     <Folder Include="Models\" />
     <Folder Include="Fields\" />
     <Folder Include="ErrorHandelers\" />
+    <Folder Include="Enum\" />
+    <Folder Include="DTO\GetDTO\" />
   </ItemGroup>
 </Project>

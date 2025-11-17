@@ -20,7 +20,7 @@ namespace School.Models
         public DbSet<studentguardians> studentguardians { get; set; }
        // public DbSet<schoolsubjects> schoolsubjects { get; set; }
         public DbSet<subjectschool> subjectschool { get; set; }
-        public DbSet<subjectstudent> subjectstudent { get; set; }
+        //public DbSet<subjectstudent> subjectstudent { get; set; }
         public DbSet<subject_teacher> subject_teacher { get; set; }
         public DbSet<gender> gender { get; set; }
         public DbSet<guardians> guardians { get; set; }
@@ -30,6 +30,10 @@ namespace School.Models
         public DbSet<qualification> qualification { get; set; }
         public DbSet<fieldof_work> fieldof_work { get; set; }
         public DbSet<school_type> school_type { get; set; }
+        public DbSet<fees> fees { get; set; }
+        public DbSet<studentpayment> studentpayment { get; set;}
+       // public DbSet<grade> grade { get; set;}
+        public DbSet<status> status { get; set; }
     }
    
 }

@@ -1,4 +1,4 @@
-﻿using System;
+﻿ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -71,7 +71,27 @@ namespace School.Controllers
             }
             return Ok(search);
         }
-
+        [HttpGet("GetStaffBySchoolId")]
+        public async Task<ActionResult<List<staff>>> GetBySchoolId(GetEntitiesSchoolById getFeesBySchoolId)
+        {
+            if (string.IsNullOrEmpty(getFeesBySchoolId.School_id.ToString()))
+            {
+                return BadRequest("Your School Id is empty");
+            }
+            if (_iformat.InvalidFormat1(getFeesBySchoolId.School_id) == false)
+            {
+                return BadRequest("Your input for Scchool Id is worng");
+            }
+            var search = await _context.staff.Where(c => c.school_id == getFeesBySchoolId.School_id).ToListAsync();
+            if (search == null)
+            {
+                return BadRequest("There is no Class");
+            }
+            else
+            {
+                return Ok(search);
+            }
+        }
         // POST api/values
         [HttpPost("Create_Staff")]
         public async Task<ActionResult> PostStaff(PostEntitesStaff postEntitesStaff )
@@ -144,7 +164,7 @@ namespace School.Controllers
             
                 if (!DateTime.TryParse(postEntitesStaff.Dateofhire.ToString(), out DateTime result))
                 {  
-                   return BadRequest("Invalid date of hire format!");
+                   return BadRequest("Invalid date of hire format!, Format:YYYY/MM/DD or YYYY-MM-DD");
                 }
 
 
@@ -172,9 +192,13 @@ namespace School.Controllers
             {
                 return BadRequest("Your Qualification Id does not exist");
             }
-              
-                    var indexing = await _context.staff.OrderByDescending(s => s.id).FirstOrDefaultAsync();
-
+            var PreventDuplicate = await _context.staff.FirstOrDefaultAsync(f => f.email_address == postEntitesStaff.Email_address && f.telephone_number==postEntitesStaff.Telephone_number
+      && f.school_id == postEntitesStaff.School_id && f.location == postEntitesStaff.Location);
+            if (PreventDuplicate != null)
+            {
+                return BadRequest("The Saff is already created");
+            }
+            var indexing = await _context.staff.OrderByDescending(s => s.id).FirstOrDefaultAsync();
                 int newId = (indexing != null ? indexing.id + 1 : 1);
             if (string.IsNullOrEmpty(postEntitesStaff.Endofservice.ToString()))
             {
@@ -268,7 +292,7 @@ namespace School.Controllers
             }
             if (!DateTime.TryParse(putEntitesStaff.Endofservice.ToString(), out DateTime end_date))
             {
-                return BadRequest("Your input for End of Service is in the Worng Format");
+                return BadRequest("Your input for End of Service is in the Worng Format, Format:YYYY/MM/DD or YYYY-MM-DD");
             }
             if (_iformat.InvalidFormat1(putEntitesStaff.Fieldofwork_Id) == false)
             {

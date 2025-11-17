@@ -86,7 +86,27 @@ namespace School.Controllers
                 return Ok(search);
             }
         }
-
+        [HttpGet("GetQualificationBySchoolId")]
+        public async Task<ActionResult<List<qualification>>> GetBySchoolId(GetEntitiesSchoolById getFeesBySchoolId)
+        {
+            if (string.IsNullOrEmpty(getFeesBySchoolId.School_id.ToString()))
+            {
+                return BadRequest("Your School Id is empty");
+            }
+            if (_iformat.InvalidFormat1(getFeesBySchoolId.School_id) == false)
+            {
+                return BadRequest("Your input for Scchool Id is worng");
+            }
+            var search = await _context.qualification.Where(c => c.school_id == getFeesBySchoolId.School_id).ToListAsync();
+            if (search == null)
+            {
+                return BadRequest("There is no Class");
+            }
+            else
+            {
+                return Ok(search);
+            }
+        }
         // POST api/values
         [HttpPost]
         public async Task<ActionResult> PostQualification(PostEntitiesQualification postEntitiesQualification)
@@ -108,13 +128,20 @@ namespace School.Controllers
             {
                 return BadRequest("Your input for School Id is worng");
             }
-           
+
+            var PreventDuplicate = await _context.qualification.FirstOrDefaultAsync(f => f.qualification_name == postEntitiesQualification.Qualification_name.ToUpper()
+           && f.school_id == postEntitiesQualification.School_Id);
+            if (PreventDuplicate != null)
+            {
+                return BadRequest("The Qualification with the same of the Qualification name and school Id already exist");
+            }
+
             var indexing = await _context.fieldof_work.OrderByDescending(s => s.id).FirstOrDefaultAsync();
             int newId = indexing == null ? 1 : indexing.id + 1;
             var newQualification = new qualification
             {
                  id = newId,
-                  qualification_name = postEntitiesQualification.Qualification_name,
+                  qualification_name = postEntitiesQualification.Qualification_name.ToUpper(),
                    school_id  = postEntitiesQualification.School_Id
             };
             await _context.qualification.AddAsync(newQualification);

@@ -56,6 +56,27 @@ namespace School.Controllers
             }
             return Ok(search);
         }
+        [HttpGet("GetSchoolTypeBySchoolId")]
+        public async Task<ActionResult<List<school_type>>> GetBySchoolId(GetEntitiesSchoolById getFeesBySchoolId)
+        {
+            if (string.IsNullOrEmpty(getFeesBySchoolId.School_id.ToString()))
+            {
+                return BadRequest("Your School Id is empty");
+            }
+            if (_iformat.InvalidFormat1(getFeesBySchoolId.School_id) == false)
+            {
+                return BadRequest("Your input for Scchool Id is worng");
+            }
+            var search = await _context.school_type.Where(c => c.school_id == getFeesBySchoolId.School_id).ToListAsync();
+            if (search == null)
+            {
+                return BadRequest("There is no Class");
+            }
+            else
+            {
+                return Ok(search);
+            }
+        }
 
         // POST api/values
         [HttpPost]
@@ -74,13 +95,27 @@ namespace School.Controllers
             //{
             //    return BadRequest("Your FieldOf_Work.Id input is in the worng format");
             //}
+            //CheckIf School Exist
+            var CheckIdSchool_Exist = await _context.schools.FindAsync(postEntitiesType.School_Id);
+            if (CheckIdSchool_Exist == null)
+            {
+                return BadRequest("Your School Id input does not exist");
+            }
+            var PreventDuplicate = await _context.school_type.FirstOrDefaultAsync(f => f.type_name == postEntitiesType.Type_Name.ToUpper()
+           && f.school_id == postEntitiesType.School_Id);
+            if (PreventDuplicate != null)
+            {
+                return BadRequest("The Position with the same of the Position name and school Id already exist");
+            }
+
             var indexing = await _context.school_type.OrderByDescending(s => s.id).FirstOrDefaultAsync();
             int newId = indexing == null ? 1 : indexing.id + 1;
             var newSchoolType = new school_type
             {
-                 type_name = postEntitiesType.Type_Name,
+                 type_name = postEntitiesType.Type_Name.ToUpper(),
                 id = newId,
-                 //school_id = postEntitiesType.School_Id
+                school_id = postEntitiesType.School_Id,
+                  school_name = CheckIdSchool_Exist.name
             };
             await _context.school_type.AddAsync(newSchoolType);
             await _context.SaveChangesAsync();
@@ -95,24 +130,24 @@ namespace School.Controllers
 
         // DELETE api/values/5
         [HttpDelete]
-        public async Task<ActionResult> Delete(Testing testing)
+        public async Task<ActionResult> Delete(DeleteEntitiesType deleteEntitiesType)
         {
 
-            if (string.IsNullOrEmpty(testing.Test_Id.ToString())
-                || string.IsNullOrEmpty(testing.Test_SchoolId.ToString()))
+            if (string.IsNullOrEmpty(deleteEntitiesType.School_Id.ToString())
+                || string.IsNullOrEmpty(deleteEntitiesType.SchoolType_id.ToString()))
             {
                 return BadRequest("You didn't fill all the fields");
             }
-            if (_iformat.InvalidFormat1(testing.Test_Id) == false)
+            if (_iformat.InvalidFormat1(deleteEntitiesType.SchoolType_id) == false)
             {
                 return BadRequest("Your input for Id is in the worng format");
             }
-            if (_iformat.InvalidFormat1(testing.Test_SchoolId) == false)
+            if (_iformat.InvalidFormat1(deleteEntitiesType.School_Id) == false)
             {
                 return BadRequest("Your input for School Id is in the worng format");
             }
             var search = await _context.school_type.FirstOrDefaultAsync(t =>
-            t.id == testing.Test_Id 
+            t.id == deleteEntitiesType.SchoolType_id 
             );
             if (search == null)
             {

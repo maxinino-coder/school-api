@@ -104,6 +104,29 @@ namespace School.DTO
         public int Id { get; set; }
         public int School_Id { get; set; }
     }
+    public class GetEntitiesFees
+    {
+        public int Id { get; set; }
+    }
+    public class GetEntitiesStudentPayment
+    {
+        public int StudentPaymentId { get; set; }
+
+    }
+    public class GetGradeEntitiesById
+    {
+        public int GradeId { get; set; }
+    }
+    public class GetStatusEntities
+    {
+        public int StatusId { get; set; }
+
+    }
+    public class GetEntitiesStudentPaymentByStudentId
+    {
+        public int StudentId { get; set; }
+        public int SchoolId { get; set; }
+    }
 
 }
 

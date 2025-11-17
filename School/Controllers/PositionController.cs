@@ -75,11 +75,32 @@ namespace School.Controllers
             {
                 return BadRequest("Your input for School Id is in the worng format");
             }
-            var search = await _context.position.FirstOrDefaultAsync(p => p.positon_name==getEntitiesPositionBy_Search.Position_name.ToUpper()
+            var search = await _context.position.FirstOrDefaultAsync(p => p.position_name==getEntitiesPositionBy_Search.Position_name.ToUpper()
             && p.school_id ==getEntitiesPositionBy_Search.School_Id);
             if (search == null)
             {
                 return BadRequest("Your request does not exist");
+            }
+            else
+            {
+                return Ok(search);
+            }
+        }
+        [HttpGet("GetPositionBySchoolId")]
+        public async Task<ActionResult<List<position>>> GetBySchoolId(GetEntitiesSchoolById getFeesBySchoolId)
+        {
+            if (string.IsNullOrEmpty(getFeesBySchoolId.School_id.ToString()))
+            {
+                return BadRequest("Your School Id is empty");
+            }
+            if (_iformat.InvalidFormat1(getFeesBySchoolId.School_id) == false)
+            {
+                return BadRequest("Your input for Scchool Id is worng");
+            }
+            var search = await _context.position.Where(c => c.school_id == getFeesBySchoolId.School_id).ToListAsync();
+            if (search == null)
+            {
+                return BadRequest("There is no Class");
             }
             else
             {
@@ -103,12 +124,19 @@ namespace School.Controllers
             {
                 return BadRequest("Your Position_name is in the worng format");
             }
-            var indexing = await _context.fieldof_work.OrderByDescending(s => s.id).FirstOrDefaultAsync();
+            var PreventDuplicate = await _context.position.FirstOrDefaultAsync(f => f.position_name == postEntitiesPosition.Position_name.ToUpper()
+            && f.school_id == postEntitiesPosition.School_Id);
+            if (PreventDuplicate != null)
+            {
+                return BadRequest("The Position with the same of the Position name and school Id already exist");
+            }
+            
+                var indexing = await _context.fieldof_work.OrderByDescending(s => s.id).FirstOrDefaultAsync();
             int newId = indexing == null ? 1 : indexing.id + 1;
             var newPositon = new position
             {
                  id = newId,
-                  positon_name = postEntitiesPosition.Position_name.ToUpper(),
+                  position_name = postEntitiesPosition.Position_name.ToUpper(),
                    school_id = postEntitiesPosition.School_Id
                   
             };

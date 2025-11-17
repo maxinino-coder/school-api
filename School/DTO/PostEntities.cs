@@ -1,4 +1,6 @@
 ﻿using System;
+using School.Enum;
+
 namespace School.DTO
 {
 	public class PostEntitiesSchool
@@ -9,7 +11,7 @@ namespace School.DTO
         public string Phone_number { get; set; }
         public string School_website { get; set; }
         public DateTime Established_date { get; set; }
-        public int Type_Id { get; set; }
+       // public int Type_Id { get; set; }
     }
 	public class PostEntitiesStudent
     {
@@ -25,7 +27,8 @@ namespace School.DTO
         public DateTime endof_enrolment { get; set; }
         public int Gender { get; set; }
         public int School_id { get; set; }
-        public List<int> Class_Id {get; set; }
+        public int Class_Id {get; set; }
+       // public int GradeId { get; set; }
     }
 	public class PostEntitiesClass
     {
@@ -34,7 +37,7 @@ namespace School.DTO
         public string Class_address { get; set; }
         public string Acadamic_year { get; set; }
         public int School_id { get; set; }
-        public List<int> Subject_id { get; set; }
+        //public List<int> Subject_id { get; set; }
     }
 	public class PostEntitiesGuardian
     {
@@ -57,6 +60,7 @@ namespace School.DTO
         public int Credit_hours { get; set; }
         public List<int> Teacher_Id { get; set; }
         public int School_Id { get; set; }
+        public int ClassId { get; set; }
     }
 	public class PostEntitesStaff
     {
@@ -105,7 +109,39 @@ namespace School.DTO
     {
        // public int Id { get; set; }
         public string Type_Name { get; set; }
-        //public int School_Id { get; set; }
+        public int School_Id { get; set; }
+    }
+    public class PostEntitiesFess
+    {
+        public int SchoolId { get; set; }
+        public int Amount { get; set; }
+        public int ClassId { get; set; }
+        public string AcadamicYear { get; set; }
+    }
+    public class PostEntitiesStudentPayment
+    {
+       // public int StudentPaymentId { get; set; }
+       // public decimal Balance { get; set; }
+        //public decimal Amount_paid { get; set; }
+        public int StudentId { get; set; }
+        //public int Time { get; set; }
+        public int ClassId { get; set; }
+        //public int StatusId { get; set; }
+        public int SchoolId { get; set; }
+        public string AcadamicYear { get; set; }
+        //public string SchoolName { get; set; }
+    }
+    //public class PostGradeEntities
+    //{
+    //    //public int Id { get; set; }
+    //   // public int GradeId { get; set; }
+    //    public string GradeName { get; set; }
+    //    public int SchoolId { get; set; }
+    //}
+    public class PostStatusEntities
+    {
+        public int StatusId { get; set; }
+        public string StatusName { get; set; }
     }
 }
 
